@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uzbekistan Client Onboarding — EDM Content Hub (Final) | TMGM 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FAFBFC; --white: #FFFFFF; --dark: #111827; --grey-900: #1F2937;
+  --grey-700: #374151; --grey-600: #4B5563; --grey-500: #6B7280;
+  --grey-400: #9CA3AF; --grey-300: #D1D5DB; --grey-200: #E5E7EB;
+  --grey-100: #F3F4F6; --grey-50: #F9FAFB;
+  --blue: #3B82F6; --blue-light: #EFF6FF; --blue-dark: #1E40AF;
+  --purple: #8B5CF6; --purple-light: #F5F3FF;
+  --green: #10B981; --green-light: #ECFDF5;
+  --amber: #F59E0B; --amber-light: #FFFBEB;
+  --red: #EF4444; --red-light: #FEF2F2;
+  --font: 'Inter', -apple-system, system-ui, sans-serif;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.06), 0 2px 4px rgba(0,0,0,0.04);
+  --shadow-lg: 0 10px 15px rgba(0,0,0,0.06), 0 4px 6px rgba(0,0,0,0.04);
+  --radius: 12px; --radius-lg: 16px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:var(--font); color:var(--dark); background:var(--bg); line-height:1.6; -webkit-font-smoothing:antialiased; }
+
+/* HEADER */
+.header { background:var(--white); border-bottom:1px solid var(--grey-200); padding:24px 40px; position:sticky; top:0; z-index:100; }
+.header-inner { max-width:1200px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; }
+.header-left h1 { font-size:18px; font-weight:800; color:var(--dark); letter-spacing:-0.3px; }
+.header-left p { font-size:12px; color:var(--grey-500); margin-top:2px; }
+.header-right { display:flex; gap:8px; }
+.header-badge { padding:4px 12px; border-radius:20px; font-size:11px; font-weight:600; }
+.badge-onboard { background:var(--blue-light); color:var(--blue-dark); }
+.badge-success { background:var(--green-light); color:var(--green); }
+.badge-error { background:var(--red-light); color:var(--red); }
+.badge-pending { background:var(--amber-light); color:var(--amber); }
+
+/* MAIN */
+.main { max-width:1200px; margin:0 auto; padding:32px 40px 80px; }
+
+/* JOURNEY FLOW */
+.journey { margin-bottom:40px; padding:28px 32px; background:var(--white); border-radius:var(--radius-lg); border:1px solid var(--grey-200); box-shadow:var(--shadow-sm); }
+.journey-title { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--grey-400); margin-bottom:16px; }
+.journey-flow { display:flex; flex-direction:column; gap:14px; position:relative; }
+.journey-row { display:flex; gap:14px; align-items:stretch; position:relative; z-index:1; }
+.journey-row:hover { z-index:10; }
+.journey-row .j-node { flex:1; }
+
+/* NODE BASE */
+.j-node { padding:16px 14px; border-radius:10px; text-align:center; cursor:pointer; transition:all 0.25s ease; text-decoration:none; position:relative; display:block; }
+.j-node:hover { transform:translateY(-2px); box-shadow:var(--shadow-md); }
+.j-node .j-num { font-size:10px; font-weight:800; color:var(--white); width:20px; height:20px; border-radius:6px; display:inline-flex; align-items:center; justify-content:center; margin-bottom:6px; }
+.j-node .j-name { font-size:13px; font-weight:700; color:var(--dark); line-height:1.3; }
+.j-node .j-trigger { font-size:11px; color:var(--grey-500); margin-top:3px; }
+
+/* NODE TYPES */
+.j-node.onboard { background:var(--blue-light); border:1.5px solid rgba(59,130,246,0.2); }
+.j-node.onboard .j-num { background:var(--blue); }
+
+.j-node.success { background:var(--green-light); border:1.5px solid rgba(16,185,129,0.25); }
+.j-node.success .j-num { background:var(--green); }
+
+.j-node.error { background:var(--red-light); border:1.5px dashed var(--red); }
+.j-node.error .j-num { background:var(--red); }
+
+.j-node.pending { background:var(--amber-light); border:1.5px dashed var(--amber); }
+.j-node.pending .j-num { background:var(--amber); }
+
+/* ARROWS */
+.j-node.has-arrow-right::after {
+  content:'→'; position:absolute; right:-12px; top:50%; transform:translateY(-50%);
+  font-size:14px; color:var(--grey-300); font-weight:700; z-index:2;
+}
+.j-node.onboard.has-arrow-right::after { color:var(--blue); opacity:0.5; }
+.j-node.success.has-arrow-right::after { color:var(--green); opacity:0.5; }
+.j-node.error.has-arrow-right::after { color:var(--red); opacity:0.3; }
+.j-node.pending.has-arrow-right::after { color:var(--amber); opacity:0.4; }
+
+/* ACTIVE / CONNECTED / DIMMED states */
+.j-node.active-node { transform:translateY(-3px); box-shadow:var(--shadow-lg); }
+.j-node.onboard.active-node { border-color:var(--blue); background:#DBEAFE; }
+.j-node.success.active-node { border-color:var(--green); background:#D1FAE5; }
+.j-node.error.active-node { border-color:var(--red); background:#FEE2E2; }
+.j-node.pending.active-node { border-color:var(--amber); background:#FEF3C7; }
+.j-node.connected { opacity:1; }
+.j-node.dimmed { opacity:0.35; transform:scale(0.97); }
+.j-node.dimmed.has-arrow-right::after { opacity:0.15 !important; }
+
+/* SEQUENCE LABELS */
+.j-node .j-seq-label { display:none; font-size:9px; font-weight:700; color:var(--grey-400); margin-top:4px; text-transform:uppercase; letter-spacing:0.5px; }
+.j-node.connected .j-seq-label, .j-node.active-node .j-seq-label { display:block; }
+.j-node.onboard.connected .j-seq-label, .j-node.onboard.active-node .j-seq-label { color:var(--blue); }
+.j-node.success.connected .j-seq-label, .j-node.success.active-node .j-seq-label { color:var(--green); }
+.j-node.error.connected .j-seq-label, .j-node.error.active-node .j-seq-label { color:var(--red); }
+
+/* TOOLTIPS */
+.j-node .j-tooltip {
+  position:absolute; bottom:calc(100% + 10px); left:50%; transform:translateX(-50%);
+  background:var(--grey-900); color:var(--white); font-size:12px; font-weight:500;
+  line-height:1.5; padding:10px 14px; border-radius:8px; white-space:normal;
+  width:220px; text-align:left; opacity:0; visibility:hidden;
+  transition:opacity 0.2s, visibility 0.2s; pointer-events:none; z-index:50;
+  box-shadow:var(--shadow-lg);
+}
+.j-node .j-tooltip::after {
+  content:''; position:absolute; top:100%; left:50%; transform:translateX(-50%);
+  border:6px solid transparent; border-top-color:var(--grey-900);
+}
+.j-node:hover .j-tooltip { opacity:1; visibility:visible; }
+.j-node .j-tooltip.tip-bottom {
+  bottom:auto; top:calc(100% + 10px);
+}
+.j-node .j-tooltip.tip-bottom::after {
+  top:auto; bottom:100%; border-top-color:transparent; border-bottom-color:var(--grey-900);
+}
+
+/* SEPARATOR */
+.j-separator {
+  position:relative; display:flex; align-items:center; justify-content:center;
+  cursor:help; flex:0 0 20px; padding:0 2px;
+}
+.j-separator .sep-line {
+  width:1.5px; height:70%; min-height:50px; background:var(--grey-200); border-radius:1px;
+}
+.j-separator .j-tooltip {
+  position:absolute; top:calc(100% + 10px); left:50%; transform:translateX(-50%);
+  background:var(--grey-900); color:var(--white); font-size:12px; font-weight:500;
+  line-height:1.5; padding:10px 14px; border-radius:8px; white-space:normal;
+  width:240px; text-align:left; opacity:0; visibility:hidden;
+  transition:opacity 0.2s, visibility 0.2s; pointer-events:none; z-index:50;
+  box-shadow:var(--shadow-lg);
+}
+.j-separator .j-tooltip::after {
+  content:''; position:absolute; bottom:100%; left:50%; transform:translateX(-50%);
+  border:6px solid transparent; border-bottom-color:var(--grey-900);
+}
+.j-separator:hover .j-tooltip { opacity:1; visibility:visible; }
+
+/* JOURNEY LEGEND */
+.journey-legend { display:flex; gap:16px; margin-top:16px; padding-top:14px; border-top:1px solid var(--grey-100); }
+.legend-item { display:flex; align-items:center; gap:6px; font-size:11px; color:var(--grey-500); font-weight:600; }
+.legend-dot { width:10px; height:10px; border-radius:4px; flex-shrink:0; }
+.legend-dot.onboard { background:var(--blue); }
+.legend-dot.success { background:var(--green); }
+.legend-dot.error { background:var(--red); border:1px dashed var(--red); }
+.legend-dot.pending { background:var(--amber); border:1px dashed var(--amber); }
+
+/* EMAIL CARD */
+.email-card { background:var(--white); border-radius:var(--radius-lg); border:1px solid var(--grey-200); box-shadow:var(--shadow-sm); margin-bottom:24px; overflow:hidden; transition:box-shadow 0.2s; scroll-margin-top:80px; }
+.email-card:hover { box-shadow:var(--shadow-md); }
+.email-header { padding:24px 28px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid transparent; cursor:pointer; user-select:none; transition:border-color 0.2s; }
+.email-card.expanded .email-header { border-bottom-color:var(--grey-100); }
+.email-header-left { display:flex; align-items:center; gap:12px; }
+.email-toggle { width:28px; height:28px; border-radius:6px; background:var(--grey-100); display:flex; align-items:center; justify-content:center; color:var(--grey-500); font-size:12px; transition:all 0.3s; flex-shrink:0; }
+.email-card.expanded .email-toggle { background:#CC1042; color:var(--white); }
+.email-card.expanded .email-toggle svg { transform:rotate(180deg); }
+.email-card .email-collapsible { max-height:0; overflow:hidden; transition:max-height 0.4s ease; }
+.email-card.expanded .email-collapsible { max-height:5000px; }
+.expand-hint { font-size:11px; color:var(--grey-400); margin-left:8px; font-weight:500; font-style:italic; transition:opacity 0.3s; }
+.email-card.expanded .expand-hint { opacity:0; pointer-events:none; }
+.email-num { width:32px; height:32px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; color:var(--white); }
+.email-num.onboard { background:var(--blue); }
+.email-num.success { background:var(--green); }
+.email-num.error { background:var(--red); }
+.email-num.pending { background:var(--amber); }
+.email-meta h2 { font-size:15px; font-weight:700; color:var(--dark); }
+.email-meta .trigger { font-size:12px; color:var(--grey-500); }
+.type-badge { padding:4px 10px; border-radius:6px; font-size:11px; font-weight:600; }
+
+/* LANG TABS */
+.lang-tabs { display:flex; gap:0; border-bottom:1px solid var(--grey-200); background:var(--grey-50); }
+.lang-tab { flex:1; padding:10px 20px; font-size:12px; font-weight:600; color:var(--grey-500); cursor:pointer; border-bottom:2px solid transparent; transition:all 0.2s; background:transparent; border-top:none; border-left:none; border-right:none; font-family:var(--font); text-align:center; }
+.lang-tab.active { color:var(--blue); border-bottom-color:var(--blue); background:var(--white); }
+.lang-tab:hover { color:var(--dark); }
+.lang-content { display:none; }
+.lang-content.active { display:block; }
+
+/* EMAIL BODY */
+.email-body { padding:24px 28px; }
+.field { margin-bottom:16px; }
+.field-row { display:flex; align-items:flex-start; gap:12px; }
+.field-label { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; color:var(--grey-400); min-width:110px; padding-top:4px; flex-shrink:0; }
+.field-value { font-size:14px; color:var(--dark); line-height:1.6; flex:1; word-break:break-word; }
+.field-value.subject { font-weight:700; font-size:15px; }
+
+/* EMAIL PREVIEW */
+.email-preview { background:var(--grey-50); border:1px solid var(--grey-200); border-radius:var(--radius); padding:24px 28px; margin:16px 0; }
+.email-preview .banner { font-size:18px; font-weight:800; color:var(--dark); margin-bottom:16px; padding-bottom:16px; border-bottom:1px solid var(--grey-200); }
+.email-preview .salutation { font-size:14px; color:var(--grey-600); margin-bottom:12px; }
+.email-preview .content-block { font-size:14px; color:var(--grey-700); line-height:1.7; margin-bottom:16px; white-space:pre-line; }
+.email-preview .content-block:last-child { margin-bottom:0; }
+.email-preview .cta-link { font-size:13px; color:var(--blue); margin:12px 0; padding:10px 16px; background:var(--blue-light); border-radius:8px; font-family:'SF Mono',Consolas,monospace; word-break:break-all; }
+.email-preview .cta-link a { color:var(--blue); text-decoration:none; }
+.email-preview .cta-link a:hover { text-decoration:underline; }
+.email-preview .disclaimer { font-size:11px; color:var(--grey-400); margin-top:16px; padding-top:12px; border-top:1px solid var(--grey-200); }
+.email-preview .doc-list { padding-left:20px; margin:8px 0; }
+.email-preview .doc-list li { font-size:14px; color:var(--grey-700); line-height:1.7; margin-bottom:4px; }
+.email-preview .section-title { font-weight:700; font-size:16px; color:var(--dark); margin-bottom:8px; }
+
+/* COPY ALL / ACTIONS */
+.copy-all { display:flex; justify-content:flex-start; padding:0; border-top:1px solid var(--grey-100); }
+.copy-all-btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:14px 16px; flex:1; font-size:12px; font-weight:600; color:var(--grey-600); background:var(--grey-50); border:none; border-right:1px solid var(--grey-200); cursor:pointer; transition:all 0.2s; font-family:var(--font); text-decoration:none; }
+.copy-all-btn:last-child { border-right:none; }
+.copy-all-btn:hover { background:var(--grey-100); color:var(--dark); }
+
+/* PLACEHOLDER */
+.lang-placeholder { padding:40px 28px; text-align:center; }
+.lang-placeholder-icon { font-size:32px; margin-bottom:12px; }
+.lang-placeholder-text { font-size:14px; font-weight:600; color:var(--grey-400); }
+.lang-placeholder-sub { font-size:12px; color:var(--grey-300); margin-top:4px; }
+
+/* PENDING CARD (non-expandable) */
+.email-card.pending-card { opacity:0.7; }
+.email-card.pending-card .email-header { cursor:default; }
+.email-card.pending-card:hover { box-shadow:var(--shadow-sm); }
+.pending-notice { display:flex; align-items:center; gap:10px; padding:12px 16px; margin-left:44px; background:var(--amber-light); border-radius:8px; border:1px solid rgba(245,158,11,0.15); font-size:12px; color:var(--amber); font-weight:600; line-height:1.4; }
+
+/* RESPONSIVE */
+@media(max-width:768px) {
+  .header { padding:16px 20px; }
+  .header-inner { flex-direction:column; align-items:flex-start; gap:12px; }
+  .main { padding:20px 16px 60px; }
+  .journey { padding:20px 16px; }
+  .journey-flow { gap:8px; }
+  .journey-row { flex-wrap:wrap; gap:8px; }
+  .journey-row .j-node { flex:1 1 45%; min-width:0; }
+  .j-separator { display:none; }
+  .journey-legend { flex-wrap:wrap; gap:10px; }
+  .email-body { padding:16px 20px; }
+  .email-header { padding:16px 20px; flex-direction:column; align-items:flex-start; gap:8px; }
+  .field-row { flex-direction:column; gap:4px; }
+  .field-label { min-width:auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="header-left">
+      <h1>Uzbekistan Client Onboarding — EDM Content Hub (Final)</h1>
+      <p>Onboarding Journey · 6 Emails · Languages: EN / UZ / RU · Entity: VFSC 40356 · Approved by Justin Liang</p>
+    </div>
+    <div class="header-right">
+      <span class="header-badge badge-onboard">● Onboarding</span>
+      <span class="header-badge badge-success">● Success</span>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- JOURNEY FLOW -->
+<div class="journey">
+  <div class="journey-title">Client Onboarding Email Journey — Event-Triggered Flow</div>
+  <div class="journey-flow">
+
+    <!-- ROW 1: Registration → Verification -->
+    <div class="journey-row">
+      <a href="#email-1" class="j-node onboard has-arrow-right" data-seq="happy" onclick="highlightSeq(event, this)">
+        <div class="j-tooltip tip-bottom">Email #1 — Sent immediately upon registration. Welcomes the client, provides portal login details, and lists required documents (ID + Proof of Residence) for verification.</div>
+        <div class="j-num">1</div>
+        <div class="j-name">Welcome Email</div>
+        <div class="j-trigger">Registration</div>
+        <div class="j-seq-label">Happy Path</div>
+      </a>
+
+      <div class="j-separator">
+        <div class="sep-line"></div>
+        <div class="j-tooltip">If documents are rejected, client enters the error branch (Email #2). If approved, they continue on the happy path (Email #3). Both paths lead back to the main onboarding flow.</div>
+      </div>
+
+      <a href="#email-2" class="j-node error has-arrow-right" data-seq="error" onclick="highlightSeq(event, this)">
+        <div class="j-tooltip tip-bottom">Email #2 — Sent when uploaded documents are rejected (e.g. obscured, reflective, illegible). Asks client to re-upload acceptable documents.</div>
+        <div class="j-num">2</div>
+        <div class="j-name">Invalid Document</div>
+        <div class="j-trigger">Docs rejected</div>
+        <div class="j-seq-label">Error Branch</div>
+      </a>
+
+      <a href="#email-3" class="j-node success" data-seq="happy" onclick="highlightSeq(event, this)">
+        <div class="j-tooltip tip-bottom">Email #3 — Sent when all verification documents are approved. Confirms account is active and ready to be funded. Includes Chelsea FC branding and 24/5 support mention.</div>
+        <div class="j-num">3</div>
+        <div class="j-name">Documents Verified</div>
+        <div class="j-trigger">KYC approved</div>
+        <div class="j-seq-label">Happy Path</div>
+      </a>
+    </div>
+
+    <!-- ROW 2: Deposit → Withdrawal -->
+    <div class="journey-row">
+      <a href="#email-4" class="j-node success has-arrow-right" data-seq="happy" onclick="highlightSeq(event, this)">
+        <div class="j-tooltip">Email #4 — Sent when a deposit is successfully credited. Shows full deposit details (amount, currency, exchange rate, fund-in amount).</div>
+        <div class="j-num">4</div>
+        <div class="j-name">Deposit Approved</div>
+        <div class="j-trigger">Deposit credited</div>
+        <div class="j-seq-label">Happy Path</div>
+      </a>
+
+      <div class="j-separator">
+        <div class="sep-line"></div>
+        <div class="j-tooltip">Withdrawal requests can be approved or rejected. The rejection reason is dynamic and system-generated, varying by case.</div>
+      </div>
+
+      <a href="#email-5" class="j-node error" data-seq="error" onclick="highlightSeq(event, this)">
+        <div class="j-tooltip">Email #5 — Sent when a withdrawal request is declined. Rejection reason is dynamic/system-generated.</div>
+        <div class="j-num">5</div>
+        <div class="j-name">Withdrawal Rejected</div>
+        <div class="j-trigger">WD declined</div>
+        <div class="j-seq-label">Error Branch</div>
+      </a>
+
+      <a href="#email-6" class="j-node success" data-seq="happy" onclick="highlightSeq(event, this)">
+        <div class="j-tooltip">Email #6 — Sent when a withdrawal is approved. Shows withdrawal details including trading server, amount, and estimated time of arrival (1 business day).</div>
+        <div class="j-num">6</div>
+        <div class="j-name">Withdrawal Approved</div>
+        <div class="j-trigger">WD approved</div>
+        <div class="j-seq-label">Happy Path</div>
+      </a>
+    </div>
+
+  </div>
+
+  <!-- LEGEND -->
+  <div class="journey-legend">
+    <div class="legend-item"><div class="legend-dot onboard"></div>Onboarding</div>
+    <div class="legend-item"><div class="legend-dot success"></div>Success</div>
+  </div>
+</div>
+
+<!-- EMAIL #1: WELCOME EMAIL -->
+<div id="email-1" class="email-card">
+  <div class="email-header" onclick="toggleCard(this)">
+    <div class="email-header-left">
+      <div class="email-num onboard">1</div>
+      <div class="email-meta">
+        <h2>Welcome Email</h2>
+        <div class="trigger">Trigger: Client completes registration</div>
+        <div class="trigger" style="margin-top:2px;">Sent immediately upon registration. Welcomes client, provides portal access, and lists required verification documents.</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:18px;">
+      <span class="type-badge badge-onboard">Onboarding</span>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="expand-hint">Click to expand</span>
+        <div class="email-toggle"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="transition:transform 0.3s"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
+      </div>
+    </div>
+  </div>
+  <div class="email-collapsible">
+    <div class="lang-tabs">
+      <button class="lang-tab active" onclick="switchLang(this,'email1','en')">EN</button>
+      <button class="lang-tab" onclick="switchLang(this,'email1','uz')">UZ</button>
+      <button class="lang-tab" onclick="switchLang(this,'email1','ru')">RU</button>
+    </div>
+
+    <!-- EN -->
+    <div id="email1-en" class="lang-content active">
+      <div class="email-body">
+        <div class="field"><div class="field-row"><span class="field-label">Email Subject</span><span class="field-value subject">Welcome to TMGM - Portal access</span></div></div>
+        <div class="field"><div class="field-row"><span class="field-label">Trigger</span><span class="field-value">Sent immediately when client submits registration</span></div></div>
+        <div class="field"><div class="field-row"><span class="field-label">Purpose</span><span class="field-value">Welcome the client, provide Client Portal login details, guide them to upload verification documents</span></div></div>
+        <div class="email-preview" id="email1-en-content">
+          <div class="banner">Welcome to TMGM - Portal Access</div>
+          <div class="salutation">Dear [Client Name],</div>
+          <div class="content-block">Thank you for choosing TMGM as your Trading Partner. Your application has been successfully submitted and we are excited to welcome you as a TMGM client.</div>
+          <div class="content-block">To manage your account, please log with your username and password to the TMGM Client Portal.</div>
+          <div class="content-block">Email: [client email]
+Name: [client name]
+Country: Uzbekistan
+Agent: [agent name]</div>
+          <div class="content-block">Please note that your account is not yet fully verified.</div>
+          <div class="content-block section-title">What to do next?</div>
+          <div class="content-block">In case you haven't yet provided your documents, please read carefully what is required to get full access to your trading account and start trading today.</div>
+          <div class="content-block">Upload your documents now via your Client Portal: Documents</div>
+          <div class="content-block section-title">Accepted ID are:</div>
+          <ul class="doc-list">
+            <li>Passport</li>
+            <li>National ID Card</li>
+            <li>Driver's Licence</li>
+          </ul>
+          <div class="content-block">Please provide a colour scan or picture of your ID document, clearly showing your full name, date of birth and issue/expiry date.</div>
+          <div class="content-block section-title">Accepted Proof of Residence are:</div>
+          <ul class="doc-list">
+            <li>Utility Bill</li>
+            <li>Bank Statement</li>
+            <li>Telephone/Internet Bill (mobile bills not accepted)</li>
+          </ul>
+          <div class="content-block">The proof of residence document should be a scan or picture of the full page and confirm your full name, current residential address and be dated within the last 3 months.</div>
+          <div class="content-block">If you have already provided these documents during the registration process, you will receive a confirmation email once your account is fully verified.</div>
+          <div class="content-block">We look forward to welcoming you as a fully verified TMGM client.</div>
+          <div class="disclaimer">Investing in CFDs carries significant risks and is not suitable for all investors. Trademax Global Limited (VFSC 40356)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UZ -->
+    <div id="email1-uz" class="lang-content">
+      <div class="email-body">
+        <div class="field"><div class="field-row"><span class="field-label">Email Subject</span><span class="field-value subject">TMGM'ga xush kelibsiz — Shaxsiy kabinetingiz tayyor</span></div></div>
+        <div class="field"><div class="field-row"><span class="field-label">Trigger</span><span class="field-value">Mijoz ro'yxatdan o'tgandan so'ng darhol yuboriladi</span></div></div>
+        <div class="field"><div class="field-row"><span class="field-label">Purpose</span><span class="field-value">Mijozni kutib olish, Client Portal ma'lumotlarini berish, tasdiq hujjatlarini yuklashga yo'naltirish</span></div></div>
+        <div class="email-preview">
+          <div class="banner">TMGM'ga xush kelibsiz</div>
+          <div class="salutation">Hurmatli [Client Name],</div>
+          <div class="content-block">TMGM'ni o'zingizning savdo hamkoringiz sifatida tanlaganingiz uchun rahmat. Arizangiz muvaffaqiyatli qabul qilindi va sizni TMGM mijozi sifatida qo'shninmizdan mamnunmiz.</div>
+          <div class="content-block">Hisobingizni boshqarish uchun quyidagi ma'lumotlar yordamida Client Portal'ga kiring:</div>
+          <div class="content-block">Email: [client email]
+Name: [client name]
+Country: Uzbekistan
+Agent: [agent name]</div>
+          <div class="content-block" style="font-weight:600; color:var(--amber);">Diqqat: Hisobingiz hali to'liq tasdiqlanmagan.</div>
+          <div class="content-block section-title">Keyingi qadam nima?</div>
+          <div class="content-block">Agar hujjatlaringizni hali yubormagan bo'lsangiz, savdo hisobingizga to'liq kirish huquqini olish uchun quyidagi hujjatlarni tayyorlang va Client Portal orqali yuklang: Documents</div>
+          <div class="content-block section-title">Shaxsni tasdiqlovchi hujjatlar (quyidagilardan biri):</div>
+          <ul class="doc-list">
+            <li>Pasport</li>
+            <li>National ID Card (Milliy guvohnoma)</li>
+            <li>Driver's Licence (Haydovchilik guvohnomasi)</li>
+          </ul>
+          <div class="content-block">Hujjatning rangli skaner yoki rasmini yuklang. Hujjatda to'liq ismingiz, tug'ilgan sanangiz va hujjatning berilgan/amal qilish muddati aniq ko'rinishi kerak.</div>
+          <div class="content-block section-title">Yashash manzilini tasdiqlovchi hujjatlar (quyidagilardan biri):</div>
+          <ul class="doc-list">
+            <li>Utility Bill (Kommunal to'lov kvitansiyasi)</li>
+            <li>Bank Statement (Bank ko'chirmasi)</li>
+            <li>Telephone/Internet Bill (Telefon/Internet to'lov kvitansiyasi — mobil telefon kvitansiyasi qabul qilinmaydi)</li>
+          </ul>
+          <div class="content-block">Hujjatning to'liq sahifasi ko'rsatilgan skaner yoki rasmini yuklang. Hujjatda to'liq ismingiz, hozirgi yashash manzilingiz ko'rsatilgan bo'lishi va hujjat oxirgi 3 oy ichida berilgan bo'lishi kerak.</div>
+          <div class="content-block">Agar ro'yxatdan o'tish jarayonida hujjatlaringizni allaqachon yuborgan bo'lsangiz, hisobingiz to'liq tasdiqlangandan so'ng sizga tasdiqlash xati yuboriladi.</div>
+          <div class="content-block">Sizni to'liq tasdiqlangan TMGM mijozi sifatida kutib qolamiz!</div>
+          <div class="content-block">Hurmat bilan,
+
+TMGM Team</div>
+          <div class="disclaimer">Investing in CFDs carries significant risks and is not suitable for all investors. Trademax Global Limited (VFSC 40356)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RU -->
+    <div id="email1-ru" class="lang-content">
+      <div class="email-body">
+        <div class="field"><div class="field-row"><span class="field-label">Email Subject</span><span class="field-value subject">Добро пожаловать в TMGM — Доступ к личному кабинету</span></div></div>
+        <div class="field"><div class="field-row"><span class="field-label">Trigger</span><span class="field-value">Отправляется сразу после регистрации клиента</span></div></div>
+        <div class="field"><div class="field-row"><span class="field-label">Purpose</span><span class="field-value">Приветствие клиента, предоставление данных для входа в Client Portal, инструкции по загрузке документов</span></div></div>
+        <div class="email-preview">
+          <div class="banner">Добро пожаловать в TMGM</div>
+          <div class="salutation">Уважаемый/ая [Client Name],</div>
+          <div class="content-block">Благодарим вас за выбор TMGM в качестве вашего торгового партнёра. Ваша заявка успешно принята, и мы рады приветствовать вас как клиента TMGM.</div>
+          <div class="content-block">Для управления вашим счётом войдите в Client Portal, используя следующие данные:</div>
+          <div class="content-block">Email: [client email]
+Name: [client name]
+Country: Uzbekistan
+Agent: [agent name]</div>
+          <div class="content-block" style="font-weight:600; color:var(--amber);">Обратите внимание: ваш счёт ещё не прошёл полную верификацию.</div>
+          <div class="content-block section-title">Что нужно сделать?</div>
+          <div class="content-block">Если вы ещё не предоставили документы, ознакомьтесь с требованиями ниже и загрузите необходимые документы через Client Portal: Documents</div>
+          <div class="content-block section-title">Документ, удостоверяющий личность (один из следующих):</div>
+          <ul class="doc-list">
+            <li>Passport (Паспорт)</li>
+            <li>National ID Card (Национальное удостоверение личности)</li>
+            <li>Driver's Licence (Водительское удостоверение)</li>
+          </ul>
+          <div class="content-block">Загрузите цветной скан или фотографию документа. На изображении должны быть чётко видны: ваше полное имя, дата рождения и дата выдачи/срок действия документа.</div>
+          <div class="content-block section-title">Подтверждение адреса проживания (один из следующих):</div>
+          <ul class="doc-list">
+            <li>Utility Bill (Квитанция за коммунальные услуги)</li>
+            <li>Bank Statement (Банковская выписка)</li>
+            <li>Telephone/Internet Bill (Счёт за телефон/интернет — счета за мобильную связь не принимаются)</li>
+          </ul>
+          <div class="content-block">Загрузите скан или фотографию полной страницы документа. Документ должен содержать ваше полное имя, текущий адрес проживания и быть выдан не ранее чем за последние 3 месяца.</div>
+          <div class="content-block">Если вы уже предоставили документы при регистрации, вы получите уведомление по электронной почте, как только ваш счёт будет полностью верифицирован.</div>
+          <div class="content-block">Будем рады видеть вас в качестве полностью верифицированного клиента TMGM.</div>
+          <div class="content-block">С уважением,
+
+TMGM Team</div>
+          <div class="disclaimer">Investing in CFDs carries significant risks and is not suitable for all investors. Trademax Global Limited (VFSC 40356)</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end collapsible -->
+</div>
+
+<!-- EMAIL #2: INVALID DOCUMENT NOTICE -->
+<div id="email-2" class="email-card">
+  <div class="email-header" onclick="toggleCard(this)">
+    <div class="email-header-left">
+      <div class="email-num error">2</div>
+      <div class="email-meta">
+        <h2>Invalid Document Notice</h2>
+        <div class="trigger">Trigger: Uploaded documents rejected by back office</div>
+        <div class="trigger" style="margin-top:2px;">Sent when client's proof of identity or address is rejected. Asks client to re-upload acceptable documents.</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:18px;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="expand-hint">Click to expand</span>
+        <div class="email-toggle"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="transition:transform 0.3s"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
+      </div>
+    </div>
+  </div>
+  <div class="email-collapsible">
+    <div class="lang-tabs">
+      <button class="lang-tab active" onclick="switchLang(this,'email2','en')">EN</button>
+      <button class="lang-tab" onclick="switchLang(this,'email2','uz')">UZ</button>
+      <button class="lang-tab" onclick="switchLang(this,'email2','ru')">RU</button>
+    </div>
+
+    <!-- EN -->
+    <div id="email2-en" class="lang-content active">
+      <div class="email-body">
+        <div class="field"><div class="field-row"><span class="field-label">Email Subject</span><span class="field-value subject">TMGM - Invalid Document Notice</span></div></div>
+        <div class="field"><div class="field-row"><span class="field-label">Trigger</span><span class="field-value">Sent when back office rejects uploaded proof of identity or proof of address</span></div></div>
+        <div class="field"><div class="field-row"><span class="field-label">Purpose</span><span class="field-value">Inform client why their document was rejected and guide them to re-upload acceptable documents</span></div></div>
+        <div class="email-preview" id="email2-en-content">
+          <div class="banner">TMGM - Invalid Document Notice</div>
+          <div class="salutation">Dear [Client Name],</div>
+          <div class="content-block">Thank you for choosing TMGM! Our back office has received your proof of identity; however, the passport is obscured and reflective, so we are unable to complete your account verification. Please kindly upload a new file of your ID card, passport, or driver's license and make sure it is in color, legible, and shows all the information.</div>
+          <div class="content-block">Besides, we kindly ask you to send a separate document as your proof of address, as we are unable to accept the same document as both ID and proof of address.</div>
+          <div class="content-block">If you could please login to your portal and upload one of the following documents:</div>
+          <ul class="doc-list">
+            <li>Bank/Credit Card Statement</li>
+            <li>Utility bill, such as Water or Electricity bill</li>
+            <li>Telephone or Internet Bill</li>
+            <li>An additional ID document (cannot be the same document provided as proof of ID)</li>
+          </ul>
+          <div class="content-block">Please ensure that the document confirms your full name, address and is dated within the last 3 months.</div>
+          <div class="content-block">Should you have any questions regarding the documents required, our support team are available via LiveChat on our website.</div>
+          <div class="content-block">Kind regards,
+
+TMGM Team</div>
+          <div class="disclaimer">Investing in CFDs carries significant risks and is not suitable for all investors. Trademax Global Limited (VFSC 40356)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UZ -->
+    <div id="email2-uz" class="lang-content">
+      <div class="email-body">
+        <div class="field"><div class="field-row"><span class="field-label">Email Subject</span><span class="field-value subject">TMGM — Hujjatingizni qayta yuklash kerak</span></div></div>
+        <div class="field"><div class="field-row"><span class="field-label">Trigger</span><span class="field-value">Yuklangan hujjat tekshiruv bo'limi tomonidan rad etilganda yuboriladi</span></div></div>
+        <div class="field"><div class="field-row"><span class="field-label">Purpose</span><span class="field-value">Mijozga hujjat nima uchun rad etilganini tushuntirish va qayta yuklash bo'yicha qadam-baqadam yo'riqnoma berish</span></div></div>
+        <div class="email-preview">
+          <div class="banner">TMGM — Hujjat tekshiruvi haqida xabar</div>
+          <div class="salutation">Hurmatli [Client Name],</div>
+          <div class="content-block">TMGM'ni tanlaganingiz uchun rahmat! Siz yuborgan shaxsni tasdiqlovchi hujjat bizning tekshiruv bo'limimizga yetib keldi. Afsuski, yuklangan pasportdagi ma'lumotlar aniq ko'rinmayapti — rasm xiralashgan yoki yorug'lik tushgan. Shu sababli hisobingizni tasdiqlashning iloji bo'lmadi.</div>
+          <div class="content-block" style="font-weight:600; color:var(--green);">Iltimos, tashvishlanmang — buni hal qilish juda oson. Quyidagi oddiy qadamlarni bajaring:</div>
+          <div class="content-block section-title">1-qadam: Shaxsingizni tasdiqlovchi hujjatni qayta yuklang</div>
+          <div class="content-block">Client Portal'ga kiring va quyidagi hujjatlardan birining yangi rasmini yuklang:</div>
+          <ul class="doc-list">
+            <li>Pasport</li>
+            <li>National ID Card (Milliy guvohnoma)</li>
+            <li>Driver's Licence (Haydovchilik guvohnomasi)</li>
+          </ul>
+          <div class="content-block section-title">Rasmga qo'yiladigan talablar:</div>
+          <ul class="doc-list">
+            <li>Rangli rasm yoki skaner bo'lishi kerak</li>
+            <li>Barcha ma'lumotlar (ism, tug'ilgan sana, amal qilish muddati) aniq ko'rinishi kerak</li>
+            <li>Rasm xiralashgan, qirqilgan yoki yorug'lik tushgan bo'lmasligi kerak</li>
+          </ul>
+          <div class="content-block section-title">2-qadam: Yashash manzilini tasdiqlovchi hujjatni yuklang</div>
+          <div class="content-block" style="font-weight:600; color:var(--amber);">Muhim: Shaxsni tasdiqlovchi hujjat va manzilni tasdiqlovchi hujjat — bu ikki alohida hujjat bo'lishi kerak. Bitta hujjatni ikkala maqsadda ishlatib bo'lmaydi.</div>
+          <div class="content-block">Quyidagi hujjatlardan birini yuklang:</div>
+          <ul class="doc-list">
+            <li>Bank/Credit Card Statement (Bank yoki kredit karta ko'chirmasi)</li>
+            <li>Utility Bill — suv yoki elektr energiya to'lovi kvitansiyasi</li>
+            <li>Telephone/Internet Bill (Telefon yoki Internet to'lov kvitansiyasi)</li>
+            <li>Qo'shimcha shaxsni tasdiqlovchi hujjat (1-qadamda yuklangan hujjatdan boshqa hujjat bo'lishi kerak)</li>
+          </ul>
+          <div class="content-block">Hujjatda to'liq ismingiz, yashash manzilingiz ko'rsatilgan bo'lishi va hujjat oxirgi 3 oy ichida berilgan bo'lishi kerak.</div>
+          <div class="content-block">Savollaringiz bo'lsa, bizning yordam xizmatimiz veb-saytdagi LiveChat orqali doimo yordam berishga tayyor.</div>
+          <div class="content-block">Hurmat bilan,
+
+TMGM Team</div>
+          <div class="disclaimer">Investing in CFDs carries significant risks and is not suitable for all investors. Trademax Global Limited (VFSC 40356)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RU -->
+    <div id="email2-ru" class="lang-content">
+      <div class="email-body">
+        <div class="field"><div class="field-row"><span class="field-label">Email Subject</span><span class="field-value subject">TMGM — Необходимо повторно загрузить документ</span></div></div>
+        <div class="field"><div class="field-row"><span class="field-label">Trigger</span><span class="field-value">Отправляется при отклонении загруженного документа отделом верификации</span></div></div>
+        <div class="field"><div class="field-row"><span class="field-label">Purpose</span><span class="field-value">Уведомить клиента о причине отклонения документа и предоставить пошаговую инструкцию по повторной загрузке</span></div></div>
+        <div class="email-preview">
+          <div class="banner">TMGM — Уведомление о проверке документа</div>
+          <div class="salutation">Уважаемый/ая [Client Name],</div>
+          <div class="content-block">Благодарим вас за выбор TMGM! Наш отдел верификации получил ваш документ, удостоверяющий личность. К сожалению, загруженный паспорт невозможно обработать — изображение нечёткое или содержит блики. В связи с этим мы не смогли завершить верификацию вашего счёта.</div>
+          <div class="content-block" style="font-weight:600; color:var(--green);">Не переживайте — это легко исправить. Выполните два простых шага:</div>
+          <div class="content-block section-title">Шаг 1: Повторно загрузите документ, удостоверяющий личность</div>
+          <div class="content-block">Войдите в Client Portal и загрузите новое изображение одного из следующих документов:</div>
+          <ul class="doc-list">
+            <li>Паспорт (Passport)</li>
+            <li>Национальное удостоверение личности (National ID Card)</li>
+            <li>Водительское удостоверение (Driver's Licence)</li>
+          </ul>
+          <div class="content-block section-title">Требования к изображению:</div>
+          <ul class="doc-list">
+            <li>Цветной скан или фотография</li>
+            <li>Все данные (ФИО, дата рождения, срок действия) должны быть чётко видны</li>
+            <li>Без бликов, обрезки или размытия</li>
+          </ul>
+          <div class="content-block section-title">Шаг 2: Загрузите отдельный документ, подтверждающий адрес проживания</div>
+          <div class="content-block" style="font-weight:600; color:var(--amber);">Важно: документ, удостоверяющий личность, и документ, подтверждающий адрес — это два разных документа. Один и тот же документ не может использоваться для обеих целей.</div>
+          <div class="content-block">Загрузите один из следующих документов:</div>
+          <ul class="doc-list">
+            <li>Банковская выписка или выписка по кредитной карте (Bank/Credit Card Statement)</li>
+            <li>Квитанция за коммунальные услуги — за воду или электроэнергию (Utility Bill)</li>
+            <li>Счёт за телефон или интернет (Telephone/Internet Bill)</li>
+            <li>Дополнительный документ, удостоверяющий личность (отличный от документа, загруженного в Шаге 1)</li>
+          </ul>
+          <div class="content-block">Документ должен содержать ваше полное имя, текущий адрес проживания и быть выдан не ранее чем за последние 3 месяца.</div>
+          <div class="content-block">Если у вас возникли вопросы, наша служба поддержки доступна через LiveChat на сайте TMGM.</div>
+          <div class="content-block">С уважением,
+
+TMGM Team</div>
+          <div class="disclaimer">Investing in CFDs carries significant risks and is not suitable for all investors. Trademax Global Limited (VFSC 40356)</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end collapsible -->
+</div>
+
+<!-- EMAIL #3: DOCUMENTS VERIFIED -->
+<div id="email-3" class="email-card">
+  <div class="email-header" onclick="toggleCard(this)">
+    <div class="email-header-left">
+      <div class="email-num success">3</div>
+      <div class="email-meta">
+        <h2>Documents Verified</h2>
+        <div class="trigger">Trigger: KYC documents approved by back office</div>
+        <div class="trigger" style="margin-top:2px;">Sent when all verification documents are approved. Confirms account is active and ready to be funded.</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:18px;">
+      <span class="type-badge badge-success">Success</span>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="expand-hint">Click to expand</span>
+        <div class="email-toggle"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="transition:transform 0.3s"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
+      </div>
+    </div>
+  </div>
+  <div class="email-collapsible">
+    <div class="lang-tabs">
+      <button class="lang-tab active" onclick="switchLang(this,'email3','en')">EN</button>
+      <button class="lang-tab" onclick="switchLang(this,'email3','uz')">UZ</button>
+      <button class="lang-tab" onclick="switchLang(this,'email3','ru')">RU</button>
+    </div>
+
+    <!-- EN -->
+    <div id="email3-en" class="lang-content active">
+      <div class="email-body">
+        <div class="field"><div class="field-row"><span class="field-label">Email Subject</span><span class="field-value subject">TMGM Verification Documents are verified!</span></div></div>
+        <div class="field"><div class="field-row"><span class="field-label">Trigger</span><span class="field-value">Sent when back office approves all KYC documents (ID + Proof of Residence)</span></div></div>
+        <div class="field"><div class="field-row"><span class="field-label">Purpose</span><span class="field-value">Confirm verification is complete, inform client their account is active, and prompt them to fund their account</span></div></div>
+        <div class="email-preview" id="email3-en-content">
+          <div class="banner">TMGM Verification Documents are verified!</div>
+          <div class="salutation">Dear [Client Name],</div>
+          <div class="content-block">Email: [client email]</div>
+          <div class="content-block">Your verification documents have now been fully verified. You can find your TMGM trading account is active and ready to be funded.</div>
+          <div class="content-block">Thank you for choosing TMGM as your trading and investment partner.</div>
+          <div class="content-block">We wish you the best trading experience with TMGM.</div>
+          <div class="content-block">Should you have any questions, please do not hesitate to contact our support team.</div>
+          <div class="content-block">Best Regards
+
+TMGM Team</div>
+          <div class="content-block" style="margin-top:20px; padding:14px 18px; background:var(--blue-light); border-radius:10px; border:1px solid rgba(59,130,246,0.15); text-align:center; font-weight:700; color:var(--blue-dark);">TMGM has a dedicated support department operating 24/5</div>
+          <div class="disclaimer">Investing in CFDs carries significant risks and is not suitable for all investors. Trademax Global Limited (VFSC 40356)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UZ -->
+    <div id="email3-uz" class="lang-content">
+      <div class="email-body">
+        <div class="field"><div class="field-row"><span class="field-label">Email Subject</span><span class="field-value subject">TMGM — Hujjatlaringiz tasdiqlandi!</span></div></div>
+        <div class="field"><div class="field-row"><span class="field-label">Trigger</span><span class="field-value">Tekshiruv bo'limi barcha KYC hujjatlarini tasdiqlaganda yuboriladi</span></div></div>
+        <div class="field"><div class="field-row"><span class="field-label">Purpose</span><span class="field-value">Tasdiqlash tugaganini xabar berish, hisobning faolligini bildirish va mablag' kiritishga yo'naltirish</span></div></div>
+        <div class="email-preview">
+          <div class="banner">TMGM — Hujjatlaringiz tasdiqlandi!</div>
+          <div class="salutation">Hurmatli [Client Name],</div>
+          <div class="content-block">Email: [client email]</div>
+          <div class="content-block" style="font-weight:600; color:var(--green);">Ajoyib yangilik! Hujjatlaringiz muvaffaqiyatli tekshirildi va tasdiqlandi. Sizning TMGM savdo hisobingiz faol va foydalanishga tayyor.</div>
+          <div class="content-block">Endi savdoni boshlash uchun hisobingizga mablag' kiritishingiz mumkin. Buning uchun Client Portal'ga kiring va o'zingizga qulay to'lov usulini tanlang.</div>
+          <div class="content-block">TMGM'ni savdo hamkoringiz sifatida tanlaganingiz uchun rahmat. Sizga eng yaxshi savdo tajribasini tilaymiz!</div>
+          <div class="content-block">Savollaringiz bo'lsa, yordam xizmatimizga bemalol murojaat qiling — biz doimo yordam berishga tayyormiz.</div>
+          <div class="content-block">Hurmat bilan,
+
+TMGM Team</div>
+          <div class="content-block" style="margin-top:20px; padding:14px 18px; background:var(--blue-light); border-radius:10px; border:1px solid rgba(59,130,246,0.15); text-align:center; font-weight:700; color:var(--blue-dark);">TMGM yordam xizmati haftaning 5 kuni, 24 soat davomida ishlaydi.</div>
+          <div class="disclaimer">Investing in CFDs carries significant risks and is not suitable for all investors. Trademax Global Limited (VFSC 40356)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RU -->
+    <div id="email3-ru" class="lang-content">
+      <div class="email-body">
+        <div class="field"><div class="field-row"><span class="field-label">Email Subject</span><span class="field-value subject">TMGM — Ваши документы подтверждены!</span></div></div>
+        <div class="field"><div class="field-row"><span class="field-label">Trigger</span><span class="field-value">Отправляется при подтверждении всех KYC-документов отделом верификации</span></div></div>
+        <div class="field"><div class="field-row"><span class="field-label">Purpose</span><span class="field-value">Подтвердить завершение верификации, уведомить об активности счёта и направить к пополнению</span></div></div>
+        <div class="email-preview">
+          <div class="banner">TMGM — Ваши документы подтверждены!</div>
+          <div class="salutation">Уважаемый/ая [Client Name],</div>
+          <div class="content-block">Email: [client email]</div>
+          <div class="content-block" style="font-weight:600; color:var(--green);">Отличная новость! Ваши документы успешно проверены и подтверждены. Ваш торговый счёт TMGM активен и готов к работе.</div>
+          <div class="content-block">Теперь вы можете пополнить счёт и приступить к торговле. Для этого войдите в Client Portal и выберите удобный способ пополнения.</div>
+          <div class="content-block">Благодарим вас за выбор TMGM в качестве вашего торгового партнёра. Желаем вам успешной торговли!</div>
+          <div class="content-block">Если у вас возникнут вопросы, наша служба поддержки всегда готова помочь.</div>
+          <div class="content-block">С уважением,
+
+TMGM Team</div>
+          <div class="content-block" style="margin-top:20px; padding:14px 18px; background:var(--blue-light); border-radius:10px; border:1px solid rgba(59,130,246,0.15); text-align:center; font-weight:700; color:var(--blue-dark);">Служба поддержки TMGM работает 24/5.</div>
+          <div class="disclaimer">Investing in CFDs carries significant risks and is not suitable for all investors. Trademax Global Limited (VFSC 40356)</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end collapsible -->
+</div>
+
+<!-- EMAIL #4: DEPOSIT APPROVED -->
+<div id="email-4" class="email-card">
+  <div class="email-header" onclick="toggleCard(this)">
+    <div class="email-header-left">
+      <div class="email-num success">4</div>
+      <div class="email-meta">
+        <h2>Deposit Approved</h2>
+        <div class="trigger">Trigger: Deposit successfully credited to trading account</div>
+        <div class="trigger" style="margin-top:2px;">Sent when a client's deposit is processed and credited. Shows full deposit details including amount, currency, and exchange rate.</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:18px;">
+      <span class="type-badge badge-success">Success</span>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="expand-hint">Click to expand</span>
+        <div class="email-toggle"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="transition:transform 0.3s"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
+      </div>
+    </div>
+  </div>
+  <div class="email-collapsible">
+    <div class="lang-tabs">
+      <button class="lang-tab active" onclick="switchLang(this,'email4','en')">EN</button>
+      <button class="lang-tab" onclick="switchLang(this,'email4','uz')">UZ</button>
+      <button class="lang-tab" onclick="switchLang(this,'email4','ru')">RU</button>
+    </div>
+
+    <!-- EN -->
+    <div id="email4-en" class="lang-content active">
+      <div class="email-body">
+        <div class="field"><div class="field-row"><span class="field-label">Email Subject</span><span class="field-value subject">TMGM Deposit Approved</span></div></div>
+        <div class="field"><div class="field-row"><span class="field-label">Trigger</span><span class="field-value">Sent when deposit is successfully processed and credited to the client's trading account</span></div></div>
+        <div class="field"><div class="field-row"><span class="field-label">Purpose</span><span class="field-value">Confirm the deposit has been credited with full transaction details for client records</span></div></div>
+        <div class="email-preview" id="email4-en-content">
+          <div class="banner">TMGM Deposit Approved</div>
+          <div class="salutation">Dear [Client Name],</div>
+          <div class="content-block">Your deposit has been successfully credited to your TMGM account.</div>
+          <div class="content-block section-title">Deposit Details:</div>
+          <div class="content-block">Name: [client name]
+Trading Account: [account number]
+Account Currency: USD
+Payment Amount: [amount]
+Payment Currency: [currency]
+Surcharge: [amount]
+Exchange Rate: [rate]
+Fund in Amount: [amount]</div>
+          <div class="content-block">Please contact our support team if you have any questions.</div>
+          <div class="content-block">Best Regards
+
+TMGM Team</div>
+          <div class="disclaimer">Investing in CFDs carries significant risks and is not suitable for all investors. Trademax Global Limited (VFSC 40356)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UZ -->
+    <div id="email4-uz" class="lang-content">
+      <div class="email-body">
+        <div class="field"><div class="field-row"><span class="field-label">Email Subject</span><span class="field-value subject">TMGM — Hisobingiz muvaffaqiyatli to'ldirildi</span></div></div>
+        <div class="field"><div class="field-row"><span class="field-label">Trigger</span><span class="field-value">Mablag' savdo hisobiga muvaffaqiyatli kiritilganda yuboriladi</span></div></div>
+        <div class="field"><div class="field-row"><span class="field-label">Purpose</span><span class="field-value">Mablag' kiritilganini tasdiqlash va to'lov tafsilotlarini ko'rsatish</span></div></div>
+        <div class="email-preview">
+          <div class="banner">TMGM — Hisobingiz to'ldirildi</div>
+          <div class="salutation">Hurmatli [Client Name],</div>
+          <div class="content-block">Sizning mablag'ingiz TMGM savdo hisobingizga muvaffaqiyatli kiritildi.</div>
+          <div class="content-block section-title">To'lov tafsilotlari:</div>
+          <div class="content-block">Name: [client name]
+Trading Account: [account number]
+Account Currency: USD
+Payment Amount: [amount]
+Payment Currency: [currency]
+Surcharge: [amount]
+Exchange Rate: [rate]
+Fund in Amount: [amount]</div>
+          <div class="content-block">Savollaringiz bo'lsa, yordam xizmatimizga bemalol murojaat qiling.</div>
+          <div class="content-block">Savdoda omad tilaymiz!</div>
+          <div class="content-block">Hurmat bilan,
+
+TMGM Team</div>
+          <div class="disclaimer">Investing in CFDs carries significant risks and is not suitable for all investors. Trademax Global Limited (VFSC 40356)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RU -->
+    <div id="email4-ru" class="lang-content">
+      <div class="email-body">
+        <div class="field"><div class="field-row"><span class="field-label">Email Subject</span><span class="field-value subject">TMGM — Депозит успешно зачислен</span></div></div>
+        <div class="field"><div class="field-row"><span class="field-label">Trigger</span><span class="field-value">Отправляется при успешном зачислении депозита на торговый счёт клиента</span></div></div>
+        <div class="field"><div class="field-row"><span class="field-label">Purpose</span><span class="field-value">Подтвердить зачисление средств и предоставить детали операции</span></div></div>
+        <div class="email-preview">
+          <div class="banner">TMGM — Депозит зачислен</div>
+          <div class="salutation">Уважаемый/ая [Client Name],</div>
+          <div class="content-block">Ваши средства успешно зачислены на ваш торговый счёт TMGM.</div>
+          <div class="content-block section-title">Детали операции:</div>
+          <div class="content-block">Name: [client name]
+Trading Account: [account number]
+Account Currency: USD
+Payment Amount: [amount]
+Payment Currency: [currency]
+Surcharge: [amount]
+Exchange Rate: [rate]
+Fund in Amount: [amount]</div>
+          <div class="content-block">Если у вас возникнут вопросы, обратитесь в нашу службу поддержки.</div>
+          <div class="content-block">Желаем успешной торговли!</div>
+          <div class="content-block">С уважением,
+
+TMGM Team</div>
+          <div class="disclaimer">Investing in CFDs carries significant risks and is not suitable for all investors. Trademax Global Limited (VFSC 40356)</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end collapsible -->
+</div>
+
+<!-- EMAIL #5: WITHDRAWAL REQUEST REJECTED -->
+<div id="email-5" class="email-card">
+  <div class="email-header" onclick="toggleCard(this)">
+    <div class="email-header-left">
+      <div class="email-num error">5</div>
+      <div class="email-meta">
+        <h2>Withdrawal Request Rejected</h2>
+        <div class="trigger">Trigger: Withdrawal request declined by back office</div>
+        <div class="trigger" style="margin-top:2px;">Sent when a client's withdrawal request is not approved. Shows rejection reason and withdrawal details.</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:18px;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="expand-hint">Click to expand</span>
+        <div class="email-toggle"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="transition:transform 0.3s"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
+      </div>
+    </div>
+  </div>
+  <div class="email-collapsible">
+    <div class="lang-tabs">
+      <button class="lang-tab active" onclick="switchLang(this,'email5','en')">EN</button>
+      <button class="lang-tab" onclick="switchLang(this,'email5','uz')">UZ</button>
+      <button class="lang-tab" onclick="switchLang(this,'email5','ru')">RU</button>
+    </div>
+
+    <!-- EN -->
+    <div id="email5-en" class="lang-content active">
+      <div class="email-body">
+        <div class="field"><div class="field-row"><span class="field-label">Email Subject</span><span class="field-value subject">TMGM Withdrawal Request</span></div></div>
+        <div class="field"><div class="field-row"><span class="field-label">Trigger</span><span class="field-value">Sent when back office declines a client's withdrawal request</span></div></div>
+        <div class="field"><div class="field-row"><span class="field-label">Purpose</span><span class="field-value">Inform client their withdrawal was not approved and explain the reason and next steps</span></div></div>
+        <div class="email-preview" id="email5-en-content">
+          <div class="banner">TMGM Withdrawal Request</div>
+          <div class="salutation">Dear [Client Name],</div>
+          <div class="content-block">We regret to inform you that your withdrawal request has not been successful.</div>
+          <div class="content-block section-title">Withdrawal Details:</div>
+          <div class="content-block">Name: [client name]
+Trading Account: [account number]
+Account Currency: USD
+Amount: [amount]</div>
+          <div class="content-block">The reason the withdrawal was not approved is: [dynamic rejection reason — system-generated]</div>
+          <div class="content-block">Please contact our support team if you have any questions.</div>
+          <div class="content-block">Best Regards,
+
+TMGM Team</div>
+          <div class="disclaimer">Investing in CFDs carries significant risks and is not suitable for all investors. Trademax Global Limited (VFSC 40356)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UZ -->
+    <div id="email5-uz" class="lang-content">
+      <div class="email-body">
+        <div class="field"><div class="field-row"><span class="field-label">Email Subject</span><span class="field-value subject">TMGM — Mablag' yechish so'rovi haqida muhim xabar</span></div></div>
+        <div class="field"><div class="field-row"><span class="field-label">Trigger</span><span class="field-value">Mablag' yechish so'rovi rad etilganda yuboriladi</span></div></div>
+        <div class="field"><div class="field-row"><span class="field-label">Purpose</span><span class="field-value">Mijozga so'rov nima uchun bajarilmaganini tushunarli tilda tushuntirish va aniq qadamlar ko'rsatish</span></div></div>
+        <div class="email-preview">
+          <div class="banner">TMGM — Mablag' yechish so'rovi haqida xabar</div>
+          <div class="salutation">Hurmatli [Client Name],</div>
+          <div class="content-block">Sizning mablag' yechish so'rovingiz ko'rib chiqildi, ammo afsuski, hozircha bajarilmadi.</div>
+          <div class="content-block" style="font-weight:600; color:var(--green);">Mablag'laringiz xavfsiz — bu faqat yechish usulini to'g'rilash kerakligi bilan bog'liq.</div>
+          <div class="content-block section-title">So'rov tafsilotlari:</div>
+          <div class="content-block">Name: [client name]
+Trading Account: [account number]
+Account Currency: USD
+Amount: [amount]</div>
+          <div class="content-block">Rad etish sababi: [tizim tomonidan avtomatik ravishda ko'rsatiladi]</div>
+          <div class="content-block">Savollaringiz bo'lsa, yordam xizmatimizga bemalol murojaat qiling.</div>
+          <div class="content-block">Biz bilan LiveChat orqali yoki support@tmgm.com manziliga yozib bog'lanishingiz mumkin.</div>
+          <div class="content-block">Hurmat bilan,
+
+TMGM Team</div>
+          <div class="disclaimer">Investing in CFDs carries significant risks and is not suitable for all investors. Trademax Global Limited (VFSC 40356)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RU -->
+    <div id="email5-ru" class="lang-content">
+      <div class="email-body">
+        <div class="field"><div class="field-row"><span class="field-label">Email Subject</span><span class="field-value subject">TMGM — Важная информация по вашему запросу на вывод средств</span></div></div>
+        <div class="field"><div class="field-row"><span class="field-label">Trigger</span><span class="field-value">Отправляется при отклонении запроса на вывод средств</span></div></div>
+        <div class="field"><div class="field-row"><span class="field-label">Purpose</span><span class="field-value">Объяснить клиенту причину отклонения понятным языком и предоставить чёткие пошаговые действия</span></div></div>
+        <div class="email-preview">
+          <div class="banner">TMGM — Информация о запросе на вывод средств</div>
+          <div class="salutation">Уважаемый/ая [Client Name],</div>
+          <div class="content-block">Ваш запрос на вывод средств был рассмотрен, однако, к сожалению, не может быть выполнен в текущем виде.</div>
+          <div class="content-block" style="font-weight:600; color:var(--green);">Ваши средства в безопасности — вопрос связан только с выбором способа вывода.</div>
+          <div class="content-block section-title">Детали запроса:</div>
+          <div class="content-block">Name: [client name]
+Trading Account: [account number]
+Account Currency: USD
+Amount: [amount]</div>
+          <div class="content-block">Причина отклонения: [генерируется системой автоматически]</div>
+          <div class="content-block">Если у вас возникли вопросы, обратитесь в нашу службу поддержки.</div>
+          <div class="content-block">Связаться с нами можно через LiveChat на сайте или по адресу support@tmgm.com.</div>
+          <div class="content-block">С уважением,
+
+TMGM Team</div>
+          <div class="disclaimer">Investing in CFDs carries significant risks and is not suitable for all investors. Trademax Global Limited (VFSC 40356)</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end collapsible -->
+</div>
+
+<!-- EMAIL #6: WITHDRAWAL REQUEST APPROVED -->
+<div id="email-6" class="email-card">
+  <div class="email-header" onclick="toggleCard(this)">
+    <div class="email-header-left">
+      <div class="email-num success">6</div>
+      <div class="email-meta">
+        <h2>Withdrawal Request Approved</h2>
+        <div class="trigger">Trigger: Withdrawal request approved by back office</div>
+        <div class="trigger" style="margin-top:2px;">Sent when a client's withdrawal is approved. Shows full withdrawal details and estimated time of arrival.</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:18px;">
+      <span class="type-badge badge-success">Success</span>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="expand-hint">Click to expand</span>
+        <div class="email-toggle"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="transition:transform 0.3s"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
+      </div>
+    </div>
+  </div>
+  <div class="email-collapsible">
+    <div class="lang-tabs">
+      <button class="lang-tab active" onclick="switchLang(this,'email6','en')">EN</button>
+      <button class="lang-tab" onclick="switchLang(this,'email6','uz')">UZ</button>
+      <button class="lang-tab" onclick="switchLang(this,'email6','ru')">RU</button>
+    </div>
+
+    <!-- EN -->
+    <div id="email6-en" class="lang-content active">
+      <div class="email-body">
+        <div class="field"><div class="field-row"><span class="field-label">Email Subject</span><span class="field-value subject">TMGM Withdrawal Request Approved-[account number]</span></div></div>
+        <div class="field"><div class="field-row"><span class="field-label">Trigger</span><span class="field-value">Sent when back office approves a client's withdrawal request</span></div></div>
+        <div class="field"><div class="field-row"><span class="field-label">Purpose</span><span class="field-value">Confirm the withdrawal has been approved with full details and estimated arrival time</span></div></div>
+        <div class="email-preview" id="email6-en-content">
+          <div class="banner">TMGM Withdrawal Request Approved</div>
+          <div class="salutation">Dear [Client Name],</div>
+          <div class="content-block">Your withdrawal application has been approved. Please find the detailed information and the estimated time of arrival as follows:</div>
+          <div class="content-block section-title">Withdrawal Details:</div>
+          <div class="content-block">Name: [client name]
+Trading Account: [account number]
+Account Currency: USD
+Trading Server: [server name]
+Amount: [amount]
+Estimated Time of Arrival: 1 business day</div>
+          <div class="content-block">Please contact our support team if you have any questions.</div>
+          <div class="content-block">Best Regards
+
+TMGM Team</div>
+          <div class="disclaimer">Investing in CFDs carries significant risks and is not suitable for all investors. Trademax Global Limited (VFSC 40356)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UZ -->
+    <div id="email6-uz" class="lang-content">
+      <div class="email-body">
+        <div class="field"><div class="field-row"><span class="field-label">Email Subject</span><span class="field-value subject">TMGM — Mablag' yechish tasdiqlandi - [account number]</span></div></div>
+        <div class="field"><div class="field-row"><span class="field-label">Trigger</span><span class="field-value">Mablag' yechish so'rovi tasdiqlanganda yuboriladi</span></div></div>
+        <div class="field"><div class="field-row"><span class="field-label">Purpose</span><span class="field-value">Yechish tasdiqlanganini xabar berish, tafsilotlar va mablag' yetib borish muddatini ko'rsatish</span></div></div>
+        <div class="email-preview">
+          <div class="banner">TMGM — Mablag' yechish tasdiqlandi</div>
+          <div class="salutation">Hurmatli [Client Name],</div>
+          <div class="content-block">Sizning mablag' yechish so'rovingiz tasdiqlandi. Quyida to'lov tafsilotlari va mablag'ning yetib borish muddati ko'rsatilgan:</div>
+          <div class="content-block section-title">Yechish tafsilotlari:</div>
+          <div class="content-block">Name: [client name]
+Trading Account: [account number]
+Account Currency: USD
+Trading Server: [server name]
+Amount: [amount]
+Estimated Time of Arrival: 1 ish kuni</div>
+          <div class="content-block">Mablag' ko'rsatilgan muddat ichida sizning hisobingizga tushadi. Agar belgilangan vaqt ichida mablag' yetib bormasa yoki savollaringiz bo'lsa, yordam xizmatimizga bemalol murojaat qiling.</div>
+          <div class="content-block">Hurmat bilan,
+
+TMGM Team</div>
+          <div class="disclaimer">Investing in CFDs carries significant risks and is not suitable for all investors. Trademax Global Limited (VFSC 40356)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RU -->
+    <div id="email6-ru" class="lang-content">
+      <div class="email-body">
+        <div class="field"><div class="field-row"><span class="field-label">Email Subject</span><span class="field-value subject">TMGM — Вывод средств одобрен - [account number]</span></div></div>
+        <div class="field"><div class="field-row"><span class="field-label">Trigger</span><span class="field-value">Отправляется при одобрении запроса на вывод средств</span></div></div>
+        <div class="field"><div class="field-row"><span class="field-label">Purpose</span><span class="field-value">Подтвердить одобрение вывода, предоставить детали и ориентировочный срок поступления</span></div></div>
+        <div class="email-preview">
+          <div class="banner">TMGM — Вывод средств одобрен</div>
+          <div class="salutation">Уважаемый/ая [Client Name],</div>
+          <div class="content-block">Ваш запрос на вывод средств одобрен. Ниже приведены детали операции и ориентировочный срок поступления средств:</div>
+          <div class="content-block section-title">Детали вывода:</div>
+          <div class="content-block">Name: [client name]
+Trading Account: [account number]
+Account Currency: USD
+Trading Server: [server name]
+Amount: [amount]
+Estimated Time of Arrival: 1 рабочий день</div>
+          <div class="content-block">Средства поступят на ваш счёт в указанный срок. Если средства не поступили в течение этого времени или у вас возникли вопросы, обратитесь в нашу службу поддержки.</div>
+          <div class="content-block">С уважением,
+
+TMGM Team</div>
+          <div class="disclaimer">Investing in CFDs carries significant risks and is not suitable for all investors. Trademax Global Limited (VFSC 40356)</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end collapsible -->
+</div>
+
+</div><!-- end main -->
+
+<script>
+function toggleCard(header) {
+  const card = header.closest('.email-card');
+  const wasExpanded = card.classList.contains('expanded');
+  document.querySelectorAll('.email-card.expanded').forEach(c => c.classList.remove('expanded'));
+  if (!wasExpanded) card.classList.add('expanded');
+}
+
+function switchLang(btn, emailId, lang) {
+  const card = btn.closest('.email-card');
+  card.querySelectorAll('.lang-tab').forEach(t => t.classList.remove('active'));
+  card.querySelectorAll('.lang-content').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(emailId + '-' + lang).classList.add('active');
+}
+
+function highlightSeq(e, node) {
+  e.preventDefault();
+  const seq = node.dataset.seq;
+  const allNodes = document.querySelectorAll('.j-node');
+  const wasActive = node.classList.contains('active-node');
+
+  // Reset all
+  allNodes.forEach(n => {
+    n.classList.remove('active-node','connected','dimmed');
+  });
+
+  // If clicking same node again, just reset (toggle off)
+  if (wasActive) return;
+
+  // Highlight connected sequence, dim others
+  allNodes.forEach(n => {
+    if (n.dataset.seq === seq) {
+      n.classList.add('connected');
+    } else {
+      n.classList.add('dimmed');
+    }
+  });
+  node.classList.add('active-node');
+  node.classList.remove('connected');
+
+  // Smooth scroll to the email card (when cards are built)
+  const targetId = node.getAttribute('href');
+  if (targetId && targetId !== '#') {
+    const targetCard = document.querySelector(targetId);
+    if (targetCard) {
+      // Collapse all cards first, then expand target
+      document.querySelectorAll('.email-card.expanded').forEach(c => c.classList.remove('expanded'));
+      targetCard.classList.add('expanded');
+      targetCard.scrollIntoView({ behavior:'smooth', block:'start' });
+    }
+  }
+}
+
+// Click outside journey to reset
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.journey')) {
+    document.querySelectorAll('.j-node').forEach(n => {
+      n.classList.remove('active-node','connected','dimmed');
+    });
+  }
+});
+</script>
+
+</body>
+</html>
